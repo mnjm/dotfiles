@@ -72,7 +72,7 @@ js_repl = false
 [mcp_servers.node_repl]
 args = []
 command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -86,9 +86,10 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1111.71025"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1111.71025/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs"}'
 CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.nosh-analytics]
 command = "/home/mnjm/.local/bin/uv"
@@ -310,22 +311,7 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/analytics-postgres"]
 trust_level = "trusted"
 
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Neeraj-N"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Saksham-Chauhan"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/K-Pradeep-Kumar"]
-trust_level = "trusted"
-
 [projects."/home/mnjm/work/burning-analysis"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Pooja-Vacchad"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Anish-pathak"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/NOSH-DVT-FIRMWARE-RENESAS-RX1116"]
@@ -334,16 +320,10 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/adb-helper"]
 trust_level = "trusted"
 
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Omkar-Mambe"]
-trust_level = "trusted"
-
 [projects."/home/mnjm/work/onion-okra-doneness-prod-check"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/Documents/ChatGPT/Work Important"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/temporal_labelling_tool"]
@@ -353,12 +333,6 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/mnjm/Documents/ChatGPT/Hiring"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/data/genai-intern/assignments/Uzair Meran Khan"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/data/genai-intern/assignments/Anshu Saini"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/party-planner"]

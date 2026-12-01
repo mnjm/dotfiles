@@ -42,3 +42,7 @@ window-new-tab-position = current
 maximize = true
 cursor-style = block
 shell-integration-features = no-cursor
+
+# Custom keybinds
+keybind = ctrl+enter=unbind
+keybind = ctrl+shift+enter=toggle_fullscreen
