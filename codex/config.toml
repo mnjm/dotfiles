@@ -86,8 +86,8 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1209.41427"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1209.41427/scripts/browser-service.mjs"}'
 CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
@@ -338,11 +338,18 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/party-planner"]
 trust_level = "trusted"
 
+[projects."/home/mnjm/work/dish-recommendation"]
+trust_level = "trusted"
+
 [desktop]
 conversationDetailMode = "STEPS_PROSE"
 ambient-suggestions-enabled = false
 open-link-in-target-preference = "in-app-browser"
 migratedFollowUpQueueToSteer = true
+notifications-turn-mode = "off"
+notifications-permissions-enabled = false
+notifications-questions-enabled = false
+notifications-dot-enabled = false
 
 [hooks.state]
 
