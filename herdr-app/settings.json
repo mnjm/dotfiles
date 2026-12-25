@@ -13,12 +13,12 @@
     "enabled": false
   },
   "font": "UbuntuMono Nerd Font Mono",
-  "font_size": 17,
+  "font_size": 15,
   "font_weight": 400,
   "font_ligatures": false,
   "terminal_rtl": false,
   "terminal_line_height": 0.95,
-  "terminal_cell_width": 0.94,
+  "terminal_cell_width": 0.9,
   "terminal_scroll_speed": 1,
   "minimum_contrast": 1,
   "theme": "ghostty"
