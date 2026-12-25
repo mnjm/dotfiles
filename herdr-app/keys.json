@@ -113,7 +113,8 @@
     "ctrl-a shift-9": "space.select:9",
     "ctrl-a (": "space.select:9",
     "ctrl-shift-h": "pane.resize:left",
-    "ctrl-shift-j": "pane.resize:down"
+    "ctrl-shift-j": "pane.resize:down",
+    "ctrl-shift-enter": "mod.open:fullscreen"
   },
   "terminal": {
     "ctrl-backspace": "send:\u0017",

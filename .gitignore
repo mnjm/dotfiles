@@ -28,6 +28,10 @@ herdr-app/*
 !herdr-app/themes/
 herdr-app/themes/*
 !herdr-app/themes/vesper.json
+!herdr-app/themes/ghostty.json
+!herdr-app/layouts/
+herdr-app/layouts/*
+!herdr-app/layouts/ghostty.json
 !herdr-app/mods/
 herdr-app/mods/*
 !herdr-app/mods/sessionizer/
@@ -38,6 +42,10 @@ herdr-app/mods/sessionizer/*
 herdr-app/mods/worktree-here/*
 !herdr-app/mods/worktree-here/main.js
 !herdr-app/mods/worktree-here/mod.json
+!herdr-app/mods/fullscreen/
+herdr-app/mods/fullscreen/*
+!herdr-app/mods/fullscreen/main.js
+!herdr-app/mods/fullscreen/mod.json
 !codex/
 codex/*
 !pi/
