@@ -13,17 +13,15 @@ function projectTitle(path) {
   return root && `${root.split("/").pop()}/${path.slice(root.length + 1)}`;
 }
 
-// Lower is better, null is no match: substrings first, then letters in order.
-function score(title, query) {
+// The query's letters appear in the title, in order.
+function matches(title, query) {
   const text = title.toLowerCase();
-  const at = text.indexOf(query);
-  if (at >= 0) return at;
   let from = 0;
   for (const c of query) {
     from = text.indexOf(c, from) + 1;
-    if (!from) return null;
+    if (!from) return false;
   }
-  return 1000 + from;
+  return true;
 }
 
 export default class Sessionizer extends View {
@@ -45,23 +43,17 @@ export default class Sessionizer extends View {
   }
 
   rows() {
-    const seen = new Set();
-    const rows = [];
-    const add = (row) => {
-      if (seen.has(row.title)) return;
-      seen.add(row.title);
-      rows.push(row);
-    };
-    for (const s of spaces()) add({ title: (!s.machine && projectTitle(s.folder)) || s.name, space: s.id });
-    for (const folder of this.folders) add({ title: projectTitle(folder), folder });
+    const all = spaces();
+    const rows = all.map((s) => ({ title: s.name, space: s.id }));
+    const open = new Set(rows.filter((_row, i) => !all[i].machine).map((row) => row.title));
+    for (const folder of this.folders) {
+      const title = projectTitle(folder);
+      if (!open.has(title)) rows.push({ title, folder });
+    }
 
     const query = this.input.value().toLowerCase().replace(/\s+/g, "");
-    if (!query) return rows;
-    return rows
-      .map((row) => ({ row, score: score(row.title, query) }))
-      .filter((r) => r.score !== null)
-      .sort((a, b) => a.score - b.score)
-      .map((r) => r.row);
+    // Not sorted by match, like fzf --no-sort: open spaces stay first.
+    return rows.filter((row) => matches(row.title, query));
   }
 
   go(row) {
