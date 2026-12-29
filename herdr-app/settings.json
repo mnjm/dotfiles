@@ -5,21 +5,19 @@
       "sidebar_button": "hide"
     },
     "ghostty": {
-      "sidebar_button": "hide"
+      "sidebar_button": "hide",
+      "space_marks": "color"
     }
   },
-  "zoom": 1.0,
+  "zoom": 0.8999999761581421,
   "sounds": {
     "enabled": false
   },
-  "font": "UbuntuMono Nerd Font Mono",
-  "font_size": 15.0,
-  "font_weight": 400,
-  "font_ligatures": false,
   "terminal_rtl": false,
   "terminal_line_height": 0.949999988079071,
   "terminal_cell_width": 0.8999999761581421,
   "terminal_scroll_speed": 1.0,
+  "telemetry": false,
   "minimum_contrast": 1.0,
   "theme": "ghostty"
 }

@@ -1,5 +1,5 @@
-model = "gpt-6.3-astra"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 service_tier = "default"
 
 approval_policy = "never"
@@ -344,6 +344,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/dish-recommendation"]
+trust_level = "trusted"
+
+[projects."/home/mnjm/work/sticking-burning"]
 trust_level = "trusted"
 
 [desktop]
