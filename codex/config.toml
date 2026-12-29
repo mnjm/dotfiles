@@ -364,6 +364,9 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/party-planner"]
 trust_level = "trusted"
 
+[projects."/home/noshai/work/temporal_labelling_tool"]
+trust_level = "trusted"
+
 [desktop]
 conversationDetailMode = "STEPS_PROSE"
 ambient-suggestions-enabled = false

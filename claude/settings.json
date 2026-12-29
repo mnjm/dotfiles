@@ -34,6 +34,35 @@
       "effortLevel": "high"
     }
   },
+  "autoMemoryEnabled": false,
   "theme": "auto",
-  "idleCompaction": false
+  "idleCompaction": false,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: not determinable — no git remotes configured for this repo",
+      "**Cloud provider(s)**: not found",
+      "**Repository visibility**: not queryable (no remotes); assume private per fallback",
+      "**Internal sharing / snippet hosting**: not found",
+      "**Secrets management**: not found",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured",
+      "**CI/CD deploy targets**: not found",
+      "**Network posture**: not found",
+      "**Host containment**: not found",
+      "**Source control**: local-only repo at /home/noshai/workspace/kamal/ozempic, no remotes configured",
+      "**Trusted internal domains**: not found",
+      "**Trusted cloud buckets**: not found",
+      "**Key internal services**: not found",
+      "**Internal package registry**: not found",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data",
+      "**Data retention / declassification**: not found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: not found",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: hobby/personal project work in this repo (uv-based Python project with Android device tooling via adb)",
+      "**Trusted repo**: the local repo at /home/noshai/workspace/kamal/ozempic (no remotes present at session start)",
+      "**Org-specific CLIs**: uv, adb"
+    ]
+  }
 }
