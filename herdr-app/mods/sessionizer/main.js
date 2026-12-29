@@ -1,16 +1,18 @@
 // Port of ~/.config/herdr/herdr-sessionizer.sh: open spaces first, then the
 // project folders without one. Enter goes to the space, or makes it.
+// Both are those of the machine the current space is on.
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
-import { exec, spaces, run, home, theme, props, closeOverlay } from "herdr";
+import { exec, spaces, run, theme, props, closeOverlay } from "herdr";
 
-const PROJECT_DIRS = ["work", "personal", "workspace"].map((d) => `${home()}/${d}`);
+// In the home folder of whichever machine is listed.
+const PROJECT_DIRS = ["work", "personal", "workspace"];
 const VISIBLE = 14;
 
+// "/home/me/work/api" is "work/api".
 function projectTitle(path) {
-  const root = PROJECT_DIRS.find((d) => path?.startsWith(`${d}/`));
-  return root && `${root.split("/").pop()}/${path.slice(root.length + 1)}`;
+  return path.split("/").slice(-2).join("/");
 }
 
 // The query's letters appear in the title, in order.
@@ -26,6 +28,7 @@ function matches(title, query) {
 
 export default class Sessionizer extends View {
   init(_props, cx) {
+    this.machine = spaces().find((s) => s.active)?.machine ?? null;
     this.folders = [];
     this.at = 0;
     this.input = InputState.new({ placeholder: "Go to a space or project…" });
@@ -35,17 +38,17 @@ export default class Sessionizer extends View {
     this.handle = cx.focus_handle();
     cx.spawn(async (cx) => {
       // Exits nonzero when one of the folders doesn't exist; the rest still print.
-      const r = await exec("find", [...PROJECT_DIRS, "-mindepth", "1", "-maxdepth", "1", "-type", "d", "-not", "-name", ".*"]);
-      const order = (p) => PROJECT_DIRS.findIndex((d) => p.startsWith(`${d}/`));
+      const dirs = PROJECT_DIRS.map((d) => `"$HOME/${d}"`).join(" ");
+      const r = await exec("sh", ["-c", `find ${dirs} -mindepth 1 -maxdepth 1 -type d -not -name '.*'`], { on: this.machine });
+      const order = (p) => PROJECT_DIRS.indexOf(p.split("/").at(-2));
       this.folders = r.stdout.split("\n").filter(Boolean).sort((a, b) => order(a) - order(b) || a.localeCompare(b));
       cx.notify();
     });
   }
 
   rows() {
-    const all = spaces();
-    const rows = all.map((s) => ({ title: s.name, space: s.id }));
-    const open = new Set(rows.filter((_row, i) => !all[i].machine).map((row) => row.title));
+    const rows = spaces().filter((s) => s.machine === this.machine).map((s) => ({ title: s.name, space: s.id }));
+    const open = new Set(rows.map((row) => row.title));
     for (const folder of this.folders) {
       const title = projectTitle(folder);
       if (!open.has(title)) rows.push({ title, folder });
@@ -60,7 +63,7 @@ export default class Sessionizer extends View {
     if (!row) return;
     closeOverlay(props().overlay);
     if (row.space) run("space.select", { id: row.space });
-    else run("space.new", { name: row.title, folder: row.folder, machine: "" });
+    else run("space.new", { name: row.title, folder: row.folder, machine: this.machine ?? "" });
   }
 
   render() {
