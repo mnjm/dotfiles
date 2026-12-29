@@ -1,0 +1,23 @@
+{
+  "copy_on_select": true,
+  "layouts": {
+    "main": {
+      "sidebar_button": "hide"
+    },
+    "ghostty": {
+      "sidebar_button": "hide",
+      "space_marks": "color"
+    }
+  },
+  "zoom": 0.8999999761581421,
+  "sounds": {
+    "enabled": false
+  },
+  "terminal_rtl": false,
+  "terminal_line_height": 0.949999988079071,
+  "terminal_cell_width": 0.8999999761581421,
+  "terminal_scroll_speed": 1.0,
+  "telemetry": false,
+  "minimum_contrast": 1.0,
+  "theme": "ghostty"
+}

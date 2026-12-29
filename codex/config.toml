@@ -4,6 +4,7 @@ service_tier = "default"
 
 approval_policy = "never"
 sandbox_mode   = "workspace-write"
+plan_mode_reasoning_effort = "high"
 
 [sandbox_workspace_write]
 network_access = true
@@ -15,6 +16,7 @@ keymap.global.open_external_editor = "ctrl-e"
 keymap.editor.move_line_end = "ctrl-g"
 screen_reader_detection_done = true
 session_picker_view = "comfortable"
+recap_2026_seen = true
 
 [tui.model_availability_nux]
 "gpt-5.6-sol" = 4
@@ -65,6 +67,9 @@ enabled = true
 [plugins."unified-computer-use@openai-bundled"]
 enabled = true
 
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [features]
 hooks = true
 js_repl = false
@@ -72,7 +77,7 @@ js_repl = false
 [mcp_servers.node_repl]
 args = []
 command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -86,9 +91,10 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1111.71025"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1111.71025/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1215.41732"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/mnjm/.config/codex/plugins/cache/openai-bundled/browser/26.1215.41732/scripts/browser-service.mjs"}'
 CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.nosh-analytics]
 command = "/home/mnjm/.local/bin/uv"
@@ -310,22 +316,7 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/analytics-postgres"]
 trust_level = "trusted"
 
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Neeraj-N"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Saksham-Chauhan"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/K-Pradeep-Kumar"]
-trust_level = "trusted"
-
 [projects."/home/mnjm/work/burning-analysis"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Pooja-Vacchad"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Anish-pathak"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/NOSH-DVT-FIRMWARE-RENESAS-RX1116"]
@@ -334,16 +325,10 @@ trust_level = "trusted"
 [projects."/home/mnjm/work/adb-helper"]
 trust_level = "trusted"
 
-[projects."/home/mnjm/work/hiring/cv-intern-assignments/Omkar-Mambe"]
-trust_level = "trusted"
-
 [projects."/home/mnjm/work/onion-okra-doneness-prod-check"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/Documents/ChatGPT/Work Important"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring"]
 trust_level = "trusted"
 
 [projects."/home/mnjm/work/temporal_labelling_tool"]
@@ -355,16 +340,16 @@ trust_level = "trusted"
 [projects."/home/mnjm/Documents/ChatGPT/Hiring"]
 trust_level = "trusted"
 
-[projects."/home/mnjm/work/hiring/data/genai-intern/assignments/Uzair Meran Khan"]
-trust_level = "trusted"
-
-[projects."/home/mnjm/work/hiring/data/genai-intern/assignments/Anshu Saini"]
-trust_level = "trusted"
-
 [projects."/home/mnjm/work/party-planner"]
 trust_level = "trusted"
 
 [projects."/home/noshai/work/temporal_labelling_tool"]
+trust_level = "trusted"
+
+[projects."/home/mnjm/work/dish-recommendation"]
+trust_level = "trusted"
+
+[projects."/home/mnjm/work/sticking-burning"]
 trust_level = "trusted"
 
 [desktop]
@@ -372,6 +357,10 @@ conversationDetailMode = "STEPS_PROSE"
 ambient-suggestions-enabled = false
 open-link-in-target-preference = "in-app-browser"
 migratedFollowUpQueueToSteer = true
+notifications-turn-mode = "off"
+notifications-permissions-enabled = false
+notifications-questions-enabled = false
+notifications-dot-enabled = false
 
 [hooks.state]
 

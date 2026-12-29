@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Sessionizer",
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 640, "height": 0.8 },
+  "palette": [{ "title": "Sessionizer", "command": "mod.open", "args": { "name": "sessionizer" }, "words": "project folder space" }]
+}
